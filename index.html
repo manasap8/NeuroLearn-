@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroLearn — Adaptive Learning for Everyone</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/opendyslexic@0.91.12/dist/opendyslexic/opendyslexic.css">
+<link rel="stylesheet" href="/css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+
+<!-- ==================== AUTH OVERLAY ==================== -->
+<div id="authOverlay">
+  <div class="auth-bg-orbs">
+    <div class="auth-orb"></div>
+    <div class="auth-orb"></div>
+    <div class="auth-orb"></div>
+  </div>
+  <div class="auth-card">
+    <div class="auth-logo">
+      <span class="logo-icon">🧠</span>
+      <h1>NeuroLearn</h1>
+      <p>Learning, shaped around <em>you</em></p>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Sign In</button>
+      <button class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Create Account</button>
+    </div>
+
+    <!-- LOGIN PANEL -->
+    <div class="auth-form-panel active" id="panelLogin">
+      <div class="auth-field">
+        <label>Username</label>
+        <div class="auth-field-wrap">
+          <span class="auth-field-icon">👤</span>
+          <input class="auth-input" type="text" id="loginUsername" placeholder="Enter your username" autocomplete="username">
+        </div>
+      </div>
+      <div class="auth-field">
+        <label>Password</label>
+        <div class="auth-field-wrap">
+          <span class="auth-field-icon">🔒</span>
+          <input class="auth-input" type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password">
+          <button class="pw-toggle" onclick="togglePw('loginPassword', this)" type="button">👁️</button>
+        </div>
+      </div>
+      <div class="auth-error" id="loginError"></div>
+      <button class="auth-btn" onclick="doLogin()" id="loginBtn">Sign In →</button>
+      <div class="auth-divider">or try a demo</div>
+      <button class="auth-btn" onclick="doDemo()" style="background: linear-gradient(135deg,#2DB89E,#4A5CE8);box-shadow:0 6px 24px rgba(45,184,158,0.4);">🎮 Try Demo Account</button>
+    </div>
+
+    <!-- SIGNUP PANEL -->
+    <div class="auth-form-panel" id="panelSignup">
+      <div class="auth-field">
+        <label>Full Name</label>
+        <div class="auth-field-wrap">
+          <span class="auth-field-icon">✏️</span>
+          <input class="auth-input" type="text" id="signupName" placeholder="Your full name">
+        </div>
+      </div>
+      <div class="auth-field">
+        <label>Username</label>
+        <div class="auth-field-wrap">
+          <span class="auth-field-icon">👤</span>
+          <input class="auth-input" type="text" id="signupUsername" placeholder="Choose a username" oninput="checkUsername(this)">
+        </div>
+      </div>
+      <div class="auth-field">
+        <label>Email</label>
+        <div class="auth-field-wrap">
+          <span class="auth-field-icon">📧</span>
+          <input class="auth-input" type="email" id="signupEmail" placeholder="your@email.com">
+        </div>
+      </div>
+      <div class="auth-field">
+        <label>Password</label>
+        <div class="auth-field-wrap">
+          <span class="auth-field-icon">🔒</span>
+          <input class="auth-input" type="password" id="signupPassword" placeholder="Create a strong password" oninput="checkPwStrength(this.value)">
+          <button class="pw-toggle" onclick="togglePw('signupPassword', this)" type="button">👁️</button>
+        </div>
+        <div class="auth-strength-bar"><div class="auth-strength-fill" id="pwStrengthFill" style="width:0%"></div></div>
+        <div id="pwStrengthLabel" style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px;font-family:'Baloo 2',cursive;"></div>
+      </div>
+      <div class="auth-field">
+        <label>How do you learn best? (optional)</label>
+        <div class="auth-mood-row">
+          <div class="auth-mood-chip" data-mode="adhd" onclick="selectAuthMood(this)">⚡<span>Focus</span></div>
+          <div class="auth-mood-chip" data-mode="dyslexia" onclick="selectAuthMood(this)">📖<span>Read</span></div>
+          <div class="auth-mood-chip" data-mode="autism" onclick="selectAuthMood(this)">🌿<span>Calm</span></div>
+          <div class="auth-mood-chip" data-mode="visual" onclick="selectAuthMood(this)">🖼️<span>Visual</span></div>
+        </div>
+      </div>
+      <div class="auth-error" id="signupError"></div>
+      <div class="auth-success" id="signupSuccess"></div>
+      <button class="auth-btn" onclick="doSignup()" id="signupBtn">Create Account 🚀</button>
+    </div>
+
+    <div class="auth-footer">
+      By continuing you agree to NeuroLearn's Terms of Service.<br>
+      Your data stays on this device — we don't store it externally.
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN APP ==================== -->
+<div id="readingRuler"></div>
+<div class="infographic-overlay" id="infographicOverlay" onclick="if(event.target===this)closeInfographic()">
+  <div class="infographic-card" id="infographicCard">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+      <div class="inf-title" id="infographicTitle">📊 Visual Summary</div>
+      <button onclick="closeInfographic()" style="background:none;border:none;font-size:22px;cursor:pointer;color:var(--text-muted);">×</button>
+    </div>
+    <div id="infographicContent"></div>
+  </div>
+</div>
+<div class="quick-jump-toggle" id="quickJumpToggle" onclick="toggleQuickJump()" title="Quick Navigation">🧭</div>
+<div class="quick-jump-panel" id="quickJumpPanel">
+  <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;">QUICK JUMP</div>
+  <button class="jump-btn" onclick="quickJumpTo('top')">⬆ Top of Lesson</button>
+  <button class="jump-btn" onclick="quickJumpTo('flashcards')">🃏 Flashcards</button>
+  <button class="jump-btn" onclick="quickJumpTo('quiz')">✅ Quiz</button>
+  <button class="jump-btn" onclick="showInfographic()">📊 Infographic View</button>
+  <button class="jump-btn" onclick="ttsReadPage()">🔊 Read Aloud</button>
+  <div style="border-top:1px solid var(--border);margin-top:4px;padding-top:4px;">
+    <button class="jump-btn" onclick="toggleQuickJump()">✕ Close</button>
+  </div>
+</div>
+<div class="mode-strip" id="modeStrip"></div>
+
+<nav id="mainNav">
+  <div class="nav-logo" onclick="showPage('home'); setActive(document.querySelectorAll('.nav-btn')[0])">
+    <span class="logo-emoji">🧠</span> NeuroLearn
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showPage('home'); setActive(this)">Home</button>
+    <button class="nav-btn" onclick="showPage('subjects'); setActive(this)">Subjects</button>
+    <button class="nav-btn" onclick="showPage('dashboard'); setActive(this)">My Progress</button>
+    <button class="nav-btn" onclick="showPage('settings'); setActive(this)">⚙️ Settings</button>
+  </div>
+  <div class="nav-right">
+    <span class="streak-badge">🔥 <span id="streakNum">0</span> day streak</span>
+    <button class="focus-mode-btn" id="focusModeBtn" onclick="toggleFocusMode()">🎯 Focus Mode</button>
+    <button class="exit-focus-btn" id="exitFocusBtn" onclick="toggleFocusMode()">✕ Exit Focus</button>
+    <!-- User Avatar -->
+    <div style="position:relative;">
+      <button class="user-avatar-btn" id="userAvatarBtn" onclick="toggleUserDropdown()">
+        <span id="userAvatarInitial">?</span>
+      </button>
+      <div class="user-dropdown" id="userDropdown">
+        <div class="user-dropdown-header">
+          <div class="user-dropdown-name" id="dropdownName">Loading...</div>
+          <div class="user-dropdown-email" id="dropdownEmail"></div>
+        </div>
+        <button class="dropdown-item" onclick="showPage('settings');setActive(document.querySelectorAll('.nav-btn')[3]);toggleUserDropdown()">⚙️ Settings</button>
+        <button class="dropdown-item" onclick="showPage('dashboard');setActive(document.querySelectorAll('.nav-btn')[2]);toggleUserDropdown()">📊 My Progress</button>
+        <button class="dropdown-item" onclick="switchAccount()">🔄 Switch Account</button>
+        <button class="dropdown-item danger" onclick="doLogout()">🚪 Sign Out</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="reward-banner" id="rewardBanner">
+  <span class="reward-icon" id="rewardIcon">🏆</span>
+  <div class="reward-title" id="rewardTitle">Achievement!</div>
+  <div class="reward-sub" id="rewardSub"></div>
+</div>
+<div class="word-tooltip" id="wordTooltip"></div>
+<div class="tts-bar" id="ttsBar" style="display:none; max-width:1200px; margin:6px auto; border-radius:var(--radius);">
+  🔊 Text-to-Speech
+  <button onclick="ttsReadPage()">▶ Read</button>
+  <button class="secondary" onclick="ttsPause()" id="ttsPauseBtn">⏸ Pause</button>
+  <button class="secondary" onclick="ttsStop()">⏹ Stop</button>
+  <span class="tts-status" id="ttsStatus"></span>
+</div>
+
+<!-- ==================== PAGES ==================== -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <h1>Learning, <em>Your Way</em></h1>
+    <p>An adaptive platform that reshapes itself around how <em>you</em> think — not the other way around.</p>
+    <div class="hero-badges">
+      <span class="badge">✅ No diagnosis needed</span>
+      <span class="badge">🎯 ADHD friendly</span>
+      <span class="badge">📖 Dyslexia friendly</span>
+      <span class="badge">🌿 Autism friendly</span>
+      <span class="badge">🖼️ Visual learners</span>
+      <span class="badge">🔊 Voice support</span>
+    </div>
+    <button class="cta-btn" onclick="showPage('subjects'); setActive(document.querySelectorAll('.nav-btn')[1])">Start Learning →</button>
+  </div>
+  <div class="comfort-section">
+    <div class="section-title">How do you feel right now?</div>
+    <div class="section-subtitle">Pick what fits. You can switch anytime — no labels, no pressure.</div>
+    <div class="comfort-grid">
+      <div class="comfort-card" data-mode="adhd" onclick="selectComfort(this)"><span class="icon">⚡</span><div class="label">Text feels overwhelming</div><div class="desc">I lose focus or feel scattered easily</div></div>
+      <div class="comfort-card" data-mode="dyslexia" onclick="selectComfort(this)"><span class="icon">📖</span><div class="label">Text is hard to read</div><div class="desc">Letters blur or words jump around</div></div>
+      <div class="comfort-card" data-mode="autism" onclick="selectComfort(this)"><span class="icon">🌿</span><div class="label">Bright screens bother me</div><div class="desc">I prefer calm, predictable layouts</div></div>
+      <div class="comfort-card" data-mode="visual" onclick="selectComfort(this)"><span class="icon">🖼️</span><div class="label">I prefer visuals & images</div><div class="desc">Diagrams help me understand better</div></div>
+      <div class="comfort-card" data-mode="calm" onclick="selectComfort(this)"><span class="icon">🧘</span><div class="label">I want slow explanations</div><div class="desc">Step by step, at my own pace</div></div>
+      <div class="comfort-card" data-mode="default" onclick="selectComfort(this)"><span class="icon">🙂</span><div class="label">Standard mode is fine</div><div class="desc">Default reading experience</div></div>
+    </div>
+    <div class="voice-row">
+      <button class="voice-chip" onclick="voiceGuide('This interface adapts to your needs. Select what feels comfortable.')">🔊 Hear instructions</button>
+      <button class="voice-chip" onclick="voiceGuide('Choose how content looks and sounds. You can change it anytime.')">🔊 What are these options?</button>
+    </div>
+    <button class="apply-btn" onclick="applyComfort()">Apply & Start Learning 🚀</button>
+  </div>
+</div>
+
+<div class="page" id="page-subjects">
+  <div class="subjects-section">
+    <div class="section-title" style="margin-bottom:4px;">Choose a Subject</div>
+    <div class="section-subtitle">Elementary level • Curricular & non-curricular</div>
+    <div class="subjects-grid" id="subjectsGrid"></div>
+  </div>
+</div>
+
+<div class="page" id="page-lesson">
+  <div class="lesson-layout" id="lessonLayout">
+    <div class="lesson-sidebar" id="lessonSidebar"></div>
+    <div class="lesson-content" id="lessonContent"></div>
+  </div>
+</div>
+
+<div class="page" id="page-dashboard">
+  <div class="dashboard-wrap">
+    <div class="section-title" style="margin-bottom:20px;">📊 My Learning Dashboard</div>
+    <div class="dashboard-grid">
+      <div class="stat-card"><div class="stat-icon" style="background:#E0EFFE;">📚</div><div><div class="stat-value" id="stat-lessons">0</div><div class="stat-label">Lessons Done</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#FDF3E0;">⭐</div><div><div class="stat-value" id="stat-xp">0</div><div class="stat-label">XP Earned</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#E0F5ED;">✅</div><div><div class="stat-value" id="stat-quizzes">0</div><div class="stat-label">Correct Answers</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#F5EEF8;">🔥</div><div><div class="stat-value" id="stat-streak">0</div><div class="stat-label">Day Streak</div></div></div>
+    </div>
+    <div class="chart-section"><h3>📈 XP Progress by Subject</h3><canvas id="xpChart" height="110"></canvas></div>
+    <div class="dashboard-row">
+      <div>
+        <div class="section-title" style="font-size:17px;margin-bottom:14px;">Subject Progress</div>
+        <div id="subjectProgress"></div>
+      </div>
+      <div>
+        <div class="section-title" style="font-size:17px;margin-bottom:14px;">Focus Timer</div>
+        <div class="pomodoro-wrap">
+          <div class="pomodoro-ring">
+            <svg viewBox="0 0 140 140">
+              <circle class="ring-bg" cx="70" cy="70" r="57"/>
+              <circle class="ring-progress" id="ringProgress" cx="70" cy="70" r="57" stroke-dasharray="358" stroke-dashoffset="358"/>
+            </svg>
+            <div class="pomo-time" id="pomodoroTime">25:00</div>
+          </div>
+          <div class="pomo-label" id="pomodoroLabel">Focus Session</div>
+          <div class="pomo-btns">
+            <button class="pomo-btn" id="pomoBtnStart" onclick="pomoToggle()">▶ Start</button>
+            <button class="pomo-btn secondary" onclick="pomoReset(false)">↺ Reset</button>
+          </div>
+          <div class="pomo-dots" id="pomoDots"></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-title" style="font-size:17px;margin-bottom:14px;">Concept Mind Map</div>
+    <div class="mindmap-wrap">
+      <div class="mermaid" id="mindMapDiagram">
+mindmap
+  root((NeuroLearn))
+    Science
+      Plants & Food
+      Animals
+      Earth & Space
+    History
+      Ancient World
+      Middle Ages
+    English
+      Grammar
+      Reading & Writing
+    Computer Science
+      Hardware
+      Internet
+    Geography
+      Continents
+      Climate
+    General
+      Life Skills
+      Critical Thinking
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-settings">
+  <div class="settings-wrap">
+    <div class="section-title" style="margin-bottom:4px;">⚙️ Accessibility Settings</div>
+    <div class="section-subtitle" style="margin-bottom:26px;">Personalise your experience anytime.</div>
+    <div class="settings-group">
+      <div class="settings-group-title">🎨 Display Mode</div>
+      <div class="settings-row">
+        <div><div class="settings-row-label">Comfort Mode</div><div class="settings-row-desc">Changes colours, fonts & spacing</div></div>
+        <select class="settings-select" id="modeSelect" onchange="applyMode(this.value)">
+          <option value="default">Default (Warm Cream)</option>
+          <option value="adhd">ADHD — Clean Blue Focus</option>
+          <option value="dyslexia">Dyslexia — Warm Yellow + Atkinson</option>
+          <option value="autism">Autism — Calm Sage Green</option>
+          <option value="visual">Visual — Dark Purple</option>
+          <option value="calm">Calm — Soft Sage</option>
+          <option value="highcontrast">High Contrast — Black & Gold</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-row-label">Font Size</div><div class="settings-row-desc">Bigger text for easier reading</div></div>
+        <select class="settings-select" id="fontSizeSelect" onchange="applyFontSize(this.value)">
+          <option value="">Normal</option>
+          <option value="font-large">Large</option>
+          <option value="font-xlarge">Extra Large</option>
+        </select>
+      </div>
+    </div>
+    <div class="settings-group">
+      <div class="settings-group-title">♿ Accessibility Tools</div>
+      <div class="settings-row">
+        <div><div class="settings-row-label">Text-to-Speech</div><div class="settings-row-desc">Read lesson content aloud</div></div>
+        <div class="toggle" id="ttsToggle" onclick="toggleTTS(this)"></div>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-row-label">Disable Animations</div><div class="settings-row-desc">Stop all moving elements</div></div>
+        <div class="toggle" id="animToggle" onclick="toggleClass(this,'on'); document.body.classList.toggle('no-animation',this.classList.contains('on'))"></div>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-row-label">Word Definitions on Click</div><div class="settings-row-desc">Tap highlighted words to see meaning</div></div>
+        <div class="toggle on" id="wordDefToggle" onclick="toggleClass(this,'on'); state.wordDefEnabled=this.classList.contains('on')"></div>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-row-label">Voice Guidance</div><div class="settings-row-desc">Speak interface hints aloud</div></div>
+        <div class="toggle" id="voiceGuideToggle" onclick="toggleClass(this,'on'); state.voiceGuideEnabled=this.classList.contains('on')"></div>
+      </div>
+    </div>
+    <div class="settings-group">
+      <div class="settings-group-title">📖 Reading Aids</div>
+      <div class="settings-row">
+        <div><div class="settings-row-label">Reading Ruler</div><div class="settings-row-desc">Follow-line highlighter for focus</div></div>
+        <div class="toggle" id="rulerToggle" onclick="toggleReadingRuler(this)"></div>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-row-label">Dyslexia Font</div><div class="settings-row-desc">Choose reading-optimised fonts</div></div>
+        <select class="settings-select" id="dyslexiaFontSelect" onchange="applyDyslexiaFont(this.value)">
+          <option value="">Default font</option>
+          <option value="font-opendyslexic">OpenDyslexic</option>
+          <option value="font-lexend">Lexend</option>
+          <option value="use-dysfont">Atkinson Hyperlegible</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-row-label">Line Spacing</div><div class="settings-row-desc">Extra breathing room between lines</div></div>
+        <select class="settings-select" id="lineSpacingSelect" onchange="applyLineSpacing(this.value)">
+          <option value="">Normal</option>
+          <option value="ls-relaxed">Relaxed</option>
+          <option value="ls-wide">Wide</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-row-label">Word Highlight during TTS</div><div class="settings-row-desc">Highlight sentences as they are read</div></div>
+        <div class="toggle on" id="wordHlToggle" onclick="toggleClass(this,'on'); state.wordHighlight=this.classList.contains('on')"></div>
+      </div>
+    </div>
+    <div class="settings-group">
+      <div class="settings-group-title">🎛️ Sensory Controls</div>
+      <div class="settings-row" style="flex-direction:column;align-items:flex-start;gap:8px;">
+        <div><div class="settings-row-label">Screen Brightness</div><div class="settings-row-desc">Reduce intensity for sensitive eyes</div></div>
+        <input type="range" id="brightnessSlider" min="50" max="100" value="100" oninput="applyBrightness(this.value)" style="width:100%;accent-color:var(--accent);cursor:pointer;">
+      </div>
+      <div class="settings-row" style="flex-direction:column;align-items:flex-start;gap:8px;">
+        <div><div class="settings-row-label">Text Contrast</div><div class="settings-row-desc">Boost contrast for clearer reading</div></div>
+        <input type="range" id="contrastSlider" min="80" max="150" value="100" oninput="applyContrast(this.value)" style="width:100%;accent-color:var(--accent);cursor:pointer;">
+      </div>
+    </div>
+    <div class="settings-group">
+      <div class="settings-group-title">⏱️ Focus & Pacing</div>
+      <div class="settings-row">
+        <div><div class="settings-row-label">Pomodoro Session Length</div></div>
+        <select class="settings-select" id="pomoDurationSelect" onchange="setPomoDuration(parseInt(this.value))">
+          <option value="10">10 min</option><option value="15">15 min</option>
+          <option value="20">20 min</option><option value="25" selected>25 min</option><option value="30">30 min</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-row-label">Chunk Content</div><div class="settings-row-desc">Show one section at a time</div></div>
+        <div class="toggle on" id="chunkToggle" onclick="toggleClass(this,'on'); state.chunkMode=this.classList.contains('on')"></div>
+      </div>
+    </div>
+    <div class="settings-group">
+      <div class="settings-group-title">👤 Account</div>
+      <div class="settings-row">
+        <div><div class="settings-row-label" id="settingsUsername">Username</div><div class="settings-row-desc" id="settingsEmail">Email</div></div>
+        <button class="apply-btn" style="margin:0;padding:9px 18px;font-size:13px;" onclick="doLogout()">🚪 Sign Out</button>
+      </div>
+    </div>
+    <button class="apply-btn" style="margin-top:8px;" onclick="saveSettings()">💾 Save Preferences</button>
+  </div>
+</div>
+
+<!-- ==================== CHATBOT ==================== -->
+<div class="chatbot-wrap">
+  <button class="chatbot-toggle" onclick="toggleChatbot()">🤖</button>
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chatbot-header">🤖 NeuroBot<button class="chatbot-close" onclick="toggleChatbot()">×</button></div>
+    <div class="chatbot-messages" id="chatMessages">
+      <div class="msg bot">👋 Hi! I'm NeuroBot. Ask me anything — I'll explain it simply!</div>
+      <div class="msg bot">Try: "What is photosynthesis?" or "Explain fractions"</div>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" id="chatInput" placeholder="Ask anything..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button onclick="sendChat()">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modular Scripts -->
+<script src="/js/data.js"></script>
+<script src="/js/state.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/navigation.js"></script>
+<script src="/js/subjects.js"></script>
+<script src="/js/flashcards.js"></script>
+<script src="/js/quiz.js"></script>
+<script src="/js/tools.js"></script>
+<script src="/js/dashboard.js"></script>
+<script src="/js/chatbot.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

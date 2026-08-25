@@ -1,0 +1,110 @@
+/* =============================================
+   ROOT — Default Mode: Warm Cream & Indigo
+============================================= */
+:root {
+  --bg: #FAF7F2;
+  --bg2: #F0EBE1;
+  --surface: #FFFFFF;
+  --surface2: #EDE8E0;
+  --border: #D8D0C4;
+  --text: #1C1814;
+  --text-muted: #6B6057;
+  --accent: #4A5CE8;
+  --accent-light: #EEF0FD;
+  --accent2: #E8603A;
+  --accent3: #2DB89E;
+  --accent4: #C062B8;
+  --success: #3AAF6B;
+  --warning: #F0A020;
+  --danger: #E04040;
+  --radius: 18px;
+  --radius-sm: 10px;
+  --shadow: 0 2px 16px rgba(0,0,0,0.07);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.13);
+  --font-size: 16px;
+  --line-height: 1.7;
+  --letter-spacing: 0.01em;
+  --word-spacing: 0;
+  --font-body: 'Baloo 2', cursive;
+  --font-reading: 'Atkinson Hyperlegible', sans-serif;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+  --nav-h: 66px;
+  --mode-color: #4A5CE8;
+}
+
+body.mode-adhd {
+  --bg: #F0F6FF; --bg2: #E3EEFF; --surface: #FFFFFF; --surface2: #DBE8FF;
+  --border: #99B8FF; --text: #0D1B3E; --text-muted: #4A6096;
+  --accent: #2550D9; --accent-light: #EAF0FF; --accent2: #FF6B35; --accent3: #22BB8A;
+  --mode-color: #2550D9; --font-size: 16px; --line-height: 1.6;
+}
+body.mode-adhd .content-chunk { border-left: 5px solid var(--accent); }
+body.mode-adhd .content-chunk p { max-width: 600px; }
+body.mode-adhd nav { border-bottom: 3px solid var(--accent); }
+body.mode-adhd .mode-strip { background: linear-gradient(90deg, #2550D9, #7B9EFF); }
+body.mode-adhd .hero { background: linear-gradient(135deg, #E3EEFF 0%, #F0F6FF 100%); }
+
+body.mode-dyslexia {
+  --bg: #FDFAE8; --bg2: #F7F0CA; --surface: #FFFEF5; --surface2: #F2EAC0;
+  --border: #D4C46A; --text: #2A2000; --text-muted: #5A4A00;
+  --accent: #005A9C; --accent-light: #E0F0FF; --accent2: #CC6600; --accent3: #007A50;
+  --mode-color: #005A9C; --font-size: 18px; --line-height: 2.0;
+  --letter-spacing: 0.04em; --word-spacing: 0.1em;
+  font-family: 'Atkinson Hyperlegible', sans-serif !important;
+}
+body.mode-dyslexia * { font-family: 'Atkinson Hyperlegible', sans-serif !important; }
+body.mode-dyslexia p, body.mode-dyslexia .content-chunk p { text-align: left !important; max-width: 65ch; }
+body.mode-dyslexia .mode-strip { background: linear-gradient(90deg, #005A9C, #4A9ADA); }
+body.mode-dyslexia .hero { background: linear-gradient(135deg, #F7F0CA 0%, #FDFAE8 100%); }
+
+body.mode-autism {
+  --bg: #EDF5EE; --bg2: #DFF0E0; --surface: #F8FCF8; --surface2: #D3ECD5;
+  --border: #9DCBA0; --text: #102010; --text-muted: #3A6040;
+  --accent: #2E8B57; --accent-light: #E0F5E0; --accent2: #5A8B2E; --accent3: #2E6B8B;
+  --mode-color: #2E8B57; --font-size: 16px; --line-height: 1.8; --shadow: none;
+  --shadow-lg: 0 4px 16px rgba(46,139,87,0.12);
+}
+body.mode-autism * { box-shadow: none !important; }
+body.mode-autism .mode-strip { background: linear-gradient(90deg, #2E8B57, #5AB870); }
+body.mode-autism .hero { background: linear-gradient(135deg, #DFF0E0 0%, #EDF5EE 100%); }
+body.mode-autism nav { border-bottom: 3px solid #9DCBA0; }
+
+body.mode-visual {
+  --bg: #1A0A2E; --bg2: #261040; --surface: #2A1248; --surface2: #341860;
+  --border: #6040A0; --text: #F0E8FF; --text-muted: #B0A0D0;
+  --accent: #C080FF; --accent-light: #3A2060; --accent2: #FF8060;
+  --accent3: #60FFD0; --accent4: #FFCC40; --mode-color: #C080FF;
+  --font-size: 16px; --line-height: 1.75;
+}
+body.mode-visual .mode-strip { background: linear-gradient(90deg, #8040C0, #C080FF, #FF8060); }
+body.mode-visual .hero { background: linear-gradient(135deg, #261040 0%, #1A0A2E 100%); }
+body.mode-visual nav { background: #2A1248; border-bottom: 2px solid #6040A0; }
+
+body.mode-calm {
+  --bg: #F2F5F0; --bg2: #E8EDE5; --surface: #FAFCF9; --surface2: #E0E8DC;
+  --border: #B8CCAF; --text: #1A2215; --text-muted: #556050;
+  --accent: #6B9BB8; --accent-light: #E8F3F8; --accent2: #87CEAB; --accent3: #B88A6B;
+  --mode-color: #6B9BB8; --font-size: 16px; --line-height: 1.85;
+}
+body.mode-calm .mode-strip { background: linear-gradient(90deg, #6B9BB8, #87CEAB); }
+body.mode-calm .hero { background: linear-gradient(135deg, #E8EDE5 0%, #F2F5F0 100%); }
+
+body.mode-highcontrast {
+  --bg: #000000; --bg2: #0A0A0A; --surface: #111111; --surface2: #1C1C1C;
+  --border: #555555; --text: #FFFFFF; --text-muted: #BBBBBB;
+  --accent: #FFD700; --accent-light: #1A1500; --accent2: #00FF99;
+  --accent3: #00BFFF; --accent4: #FF80C0; --mode-color: #FFD700;
+}
+body.mode-highcontrast .mode-strip { background: linear-gradient(90deg, #FFD700, #FFA500); }
+body.mode-highcontrast .hero { background: #111111; }
+body.mode-highcontrast nav { background: #000000; border-bottom: 3px solid #FFD700; }
+
+body.font-large { --font-size: 19px; --line-height: 1.85; }
+body.font-xlarge { --font-size: 23px; --line-height: 2.0; }
+body.no-animation * { animation: none !important; transition: none !important; }
+
+body.ls-relaxed { --line-height: 2.1; }
+body.ls-wide { --line-height: 2.6; }
+body.font-opendyslexic, body.font-opendyslexic * { font-family: 'OpenDyslexic', 'Atkinson Hyperlegible', sans-serif !important; }
+body.font-lexend, body.font-lexend * { font-family: 'Lexend', sans-serif !important; }
+.tts-highlight { background: color-mix(in srgb, var(--warning) 38%, transparent) !important; border-radius: 3px; padding: 0 2px; transition: background 0.1s; }

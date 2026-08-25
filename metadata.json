@@ -2,5 +2,7 @@
   "name": "NeuroLearn",
   "description": "Adaptive learning platform with personalized accessibility modes, interactive lessons, flashcards, quizzes, and focus tools.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

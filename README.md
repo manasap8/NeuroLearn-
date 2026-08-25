@@ -2,6 +2,8 @@
 
 > **Adaptive Learning for Everyone** — An accessible, neurodivergent-friendly learning platform that shapes itself around how you think.
 
+🌐 **Live Demo:** [https://neurolearn-497792833956.asia-southeast1.run.app](https://neurolearn-497792833956.asia-southeast1.run.app)
+
 ---
 
 ## ✨ Overview
